@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="Gathan A Rizki" content="khitanan" />
+  <title>Undangan Tasyakuran Khitanan — Rayyan</title>
+  <style>
+    :root {
+      --cream-bg: #f7f3eb;
+      --cream-soft: #efe8da;
+      --card-bg: #fcfaf5;
+      --gold: #b88c3a;
+      --gold-light: #d8be84;
+      --gold-dark: #8c6622;
+      --ink: #2b261d;
+      --muted: #6c6354;
+      --line: rgba(184, 140, 58, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--cream-bg);
+      background-image:
+        radial-gradient(circle at top, rgba(184, 140, 58, 0.12), transparent 55%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(184, 140, 58, 0.03) 0,
+          rgba(184, 140, 58, 0.03) 1px,
+          transparent 1px,
+          transparent 18px
+        );
+      color: var(--ink);
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+      min-height: 100vh;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 450px;
+      background: var(--card-bg);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 44px rgba(72, 55, 24, 0.09);
+      position: relative;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(184, 140, 58, 0.22);
+      border-radius: 20px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, var(--cream-soft) 0%, var(--card-bg) 100%);
+      text-align: center;
+      padding: 44px 26px 32px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bismillah {
+      font-family: "Amiri", "Scheherazade New", Georgia, serif;
+      font-size: 24px;
+      color: var(--gold-dark);
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      background: rgba(184, 140, 58, 0.1);
+      border: 1px solid var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      height: 1px;
+      width: 56px;
+      background: linear-gradient(90deg, transparent, var(--gold-light));
+    }
+
+    .divider::after {
+      background: linear-gradient(270deg, transparent, var(--gold-light));
+    }
+
+    .section {
+      padding: 26px 26px 28px;
+      border-bottom: 1px solid rgba(184, 140, 58, 0.16);
+      text-align: center;
+    }
+
+    .section:last-child { border-bottom: none; }
+
+    .section h2 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold-dark);
+      margin-bottom: 12px;
+    }
+
+    .parents {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .countdown-box {
+      background: var(--cream-bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 10px;
+    }
+
+    .countdown-num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--gold-dark);
+    }
+
+    .countdown-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .countdown-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .detail-box {
+      background: var(--cream-bg);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--ink);
+    }
+
+    .detail-box strong {
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .map-embed {
+      width: 100%;
+      height: 196px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      margin-top: 14px;
+      filter: sepia(0.18) contrast(0.98);
+    }
+
+    .nav-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-maps {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fffdf8;
+      border: none;
+    }
+
+    .btn-waze {
+      background: transparent;
+      color: var(--gold-dark);
+      border: 1px solid var(--gold-light);
+    }
+
+    .btn-wa {
+      width: 100%;
+      background: var(--ink);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      margin-top: 12px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 14px;
+      margin-top: 10px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(184, 140, 58, 0.14);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section class="hero">
+      <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
+      <div class="tag">Walimatul Khitan</div>
+      <h1>Rayyan Pratama</h1>
+      <p>Putra dari Bpk. Hendra &amp; Ibu Sari</p>
+      <div class="divider">✦</div>
+    </section>
+
+    <section class="section">
+      <h2>Salam Pembuka</h2>
+      <p class="parents">
+        Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara tasyakuran khitanan putra kami.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>Menuju Hari Bahagia</h2>
+      <div class="countdown-grid" aria-live="polite">
+        <div class="countdown-box">
+          <div class="countdown-num" id="cdDays">00</div>
+          <div class="countdown-label">Hari</div>
+        </div>
+        <div class="countdown-box">
+          <div class="countdown-num" id="cdHours">00</div>
+          <div class="countdown-label">Jam</div>
+        </div>
+        <div class="countdown-box">
+          <div class="countdown-num" id="cdMinutes">00</div>
+          <div class="countdown-label">Menit</div>
+        </div>
+      </div>
+      <p class="countdown-note" id="cdStatus">Minggu, 27 Desember 2026 • 09.00 WIB</p>
+    </section>
+
+    <section class="section">
+      <h2>Waktu &amp; Tempat</h2>
+      <div class="detail-box">
+        <div><strong>Hari/Tanggal:</strong> Minggu, 27 Desember 2026</div>
+        <div><strong>Waktu:</strong> 09.00 – 14.00 WIB</div>
+        <div><strong>Lokasi:</strong> Gedung Serbaguna Melati, Jl. Raya Sukaraja No. 12, Bogor</div>
+      </div>
+
+      <!-- Ganti koordinat/query sesuai lokasi asli -->
+      <iframe
+        class="map-embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=-6.533996,106.831728&hl=id&z=15&output=embed">
+      </iframe>
+
+      <div class="nav-buttons">
+        <a
+          class="btn btn-maps"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://www.google.com/maps/search/?api=1&query=-6.533996,106.831728">
+          Google Maps
+        </a>
+        <a
+          class="btn btn-waze"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://waze.com/ul?ll=-6.533996,106.831728&navigate=yes">
+          Buka Waze
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Konfirmasi Kehadiran</h2>
+      <form id="rsvpForm">
+        <input id="guestName" type="text" placeholder="Nama Anda" required />
+        <select id="guestStatus">
+          <option value="Hadir">InsyaAllah Hadir</option>
+          <option value="Berhalangan">Maaf, Berhalangan</option>
+        </select>
+        <button class="btn btn-wa" type="submit">Kirim Konfirmasi via WhatsApp</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // Tanggal & jam mulai acara (WIB / UTC+7)
+    const EVENT_TARGET = new Date("2026-12-27T09:00:00+07:00").getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = EVENT_TARGET - now;
+      const daysEl = document.getElementById("cdDays");
+      const hoursEl = document.getElementById("cdHours");
+      const minutesEl = document.getElementById("cdMinutes");
+      const statusEl = document.getElementById("cdStatus");
+
+      if (diff <= 0) {
+        daysEl.textContent = "00";
+        hoursEl.textContent = "00";
+        minutesEl.textContent = "00";
+        statusEl.textContent = "Acara tasyakuran sedang berlangsung atau telah selesai.";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+      daysEl.textContent = String(days).padStart(2, "0");
+      hoursEl.textContent = String(hours).padStart(2, "0");
+      minutesEl.textContent = String(minutes).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 15000);
+
+    // Ganti nomor WhatsApp tujuan (format internasional tanpa '+', contoh: 6281234567890)
+    const WA_NUMBER = "6289630552263";
+
+    document.getElementById("rsvpForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const status = document.getElementById("guestStatus").value;
+      const text = encodeURIComponent(
+        `Assalamu'alaikum, saya ${name} ingin konfirmasi kehadiran khitanan Rayyan: ${status}.`
+      );
+      window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
